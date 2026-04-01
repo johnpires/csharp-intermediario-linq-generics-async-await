@@ -1,0 +1,60 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.so
+*.dylib
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.sln.iml
+*.suo
+*.sln
+
+# Rider
+.idea/
+*.iml
+
+# Local development
+tarefas.json
+*.local
+launchSettings.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Debug
+*.pdb
+*.config
+
+# ReSharper
+_ReSharper*/
+*.resharper
+*.resharper.user
+
+# Visual Studio Code
+.vscode/launch.json
+.vscode/settings.json
+.vscode/tasks.json
+
+# NuGet
+.nuget/
+packages/
+*.nupkg
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Project-specific
+tarefas.*.json
+*.log

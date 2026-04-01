@@ -1,0 +1,54 @@
+TaskManager Async - Estrutura Completa do Projeto
+=================================================
+
+ARQUIVO DE PROJETO:
+==================
+- TaskManagerAsync.csproj (.NET 8.0 console app)
+
+MODELS (Enums e Records):
+========================
+- Models/Prioridade.cs (enum: Baixa, Media, Alta, Urgente)
+- Models/StatusTarefa.cs (enum: Pendente, EmAndamento, Concluida, Cancelada)
+- Models/TarefaItem.cs (record com: Id, Titulo, Descricao, Prioridade, Status, CriadoEm, ConcluidoEm?, DataLimite?, Tags, propriedade EstaAtrasada)
+
+EVENTS:
+=======
+- Events/TarefaEventArgs.cs (EventArgs customizado com Tarefa, Acao, Timestamp)
+
+SERVICES:
+=========
+- Services/IRepositorio.cs (interface genérica com métodos async: ObterTodos, ObterPorId, Buscar, Adicionar, Atualizar, Remover, Contar)
+- Services/JsonRepositorio.cs (implementação genérica com SemaphoreSlim, persistência JSON, suporte a CancellationToken)
+- Services/TarefaService.cs (lógica de negócio com eventos: TarefaCriada, TarefaConcluida, TarefaCancelada, TarefaAtrasada)
+- Services/RelatorioService.cs (relatórios com LINQ GroupBy, agregações, múltiplos tipos de relatório)
+
+EXTENSIONS:
+===========
+- Extensions/EnumerableExtensions.cs (métodos: TabelaFormatada, ExibirAgrupado, OrdenadaPorPrioridadeEData, ApenasAtivas, etc)
+- Extensions/TarefaExtensions.cs (métodos: StatusEmoji, PrioridadeEmoji, StatusTexto, PrioridadeTexto, CorStatus, CorPrioridade, usando pattern matching)
+
+PRINCIPAL:
+==========
+- Program.cs (aplicação interativa com menu, CancellationTokenSource, event subscriptions, full CRUD)
+
+CONFIGURAÇÃO:
+=============
+- .gitignore (padrão para .NET)
+- README.md (documentação em português com explicação de conceitos)
+
+RECURSOS DEMONSTRADOS:
+======================
+1. Delegates e Events - Sistema de notificação de tarefas
+2. Generics - Interface IRepositorio<T> para tipos genéricos
+3. LINQ - GroupBy, OrderBy, Where, Select para filtragem e agregação
+4. Async/Await - Métodos assíncronos em todo o projeto
+5. CancellationToken - Suporte para cancelamento de operações
+6. Pattern Matching - Switch expressions para status e prioridade
+7. Records - Imutabilidade e expressões "with"
+8. Extension Methods - Métodos estendidos para tipos existentes
+9. SemaphoreSlim - Sincronização thread-safe para arquivo JSON
+
+LINGUAGEM:
+==========
+- Todos os nomes de variáveis, comentários e mensagens em Português Brasileiro
+- Código compilável e executável com "dotnet run"
